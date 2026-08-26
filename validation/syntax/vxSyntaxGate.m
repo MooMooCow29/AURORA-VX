@@ -20,7 +20,8 @@ for index = 1:numel(files)
 end
 
 issues = codeIssues(paths);
-export(issues,fullfile(outputFolder,'code_issues.json'));
+export(issues,fullfile(outputFolder,'code_issues.json'), ...
+    FileFormat="json");
 save(fullfile(outputFolder,'code_issues.mat'),'issues');
 
 issueTable = issues.Issues;
