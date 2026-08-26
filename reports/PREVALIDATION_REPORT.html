@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA-VX v2.2 Prevalidation</title>
+<style>
+body { font-family: "Times New Roman", Times, serif; color: #000; background: #fff; max-width: 980px; margin: 32px auto; padding: 0 24px; line-height: 1.35; }
+h1, h2 { color: #000; font-weight: bold; text-decoration: underline; margin-top: 24px; margin-bottom: 10px; }
+p { margin: 6px 0 10px; }
+.annotation { font-style: italic; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; }
+th, td { border: 1px solid #000; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { font-weight: bold; }
+.status { font-weight: bold; }
+code { font-family: "Times New Roman", Times, serif; }
+</style>
+</head>
+<body>
+<h1>AURORA-VX 2.2.0-rc1 Prevalidation</h1>
+<p class="annotation">Public, synthetic, non-flight and non-certified engineering demonstrator.</p>
+<h2>Release Summary</h2>
+<table>
+<tr><th>Gate</th><th>Status</th><th>Evidence</th></tr>
+<tr><td>Portable C Release build</td><td class="status">PASS</td><td>Fresh CMake Release build completed with C tests passing.</td></tr>
+<tr><td>Python protocol tests</td><td class="status">PASS</td><td>Three protocol tests passed.</td></tr>
+<tr><td>Compiled controller qualification</td><td class="status">PASS</td><td>5,000 independent vectors; all channel-specific tolerances passed.</td></tr>
+<tr><td>Protocol and fault campaign</td><td class="status">PASS</td><td>9 of 9 corruption, sequencing, loss, deadline and recovery tests passed.</td></tr>
+<tr><td>Controller execution evidence</td><td class="status">PASS</td><td>P99 1.172 microseconds in the bundled host run; 20 ms declared period.</td></tr>
+<tr><td>Host round-trip evidence</td><td class="status">PASS</td><td>P99 310.146 microseconds in the bundled host run.</td></tr>
+<tr><td>Address and undefined-behaviour sanitizers</td><td class="status">PASS</td><td>500-vector diagnostic qualification passed.</td></tr>
+<tr><td>Requirements traceability</td><td class="status">PASS</td><td>33 of 33 implemented requirements map to named verification artifacts.</td></tr>
+<tr><td>Licensed MATLAB release pipeline</td><td class="status">PENDING</td><td>Requires MATLAB R2025b and the declared MathWorks products.</td></tr>
+<tr><td>Physical STM32 processor-in-the-loop</td><td class="status">PENDING</td><td>Integration boundary and automated gate are supplied; physical evidence is not claimed.</td></tr>
+<tr><td>Closed-loop physical hardware-in-the-loop</td><td class="status">PENDING</td><td>Host runner is supplied; physical evidence is not claimed.</td></tr>
+</table>
+<h2>Claim Boundary</h2>
+<p>The passing evidence supports a compiled host-process controller, protocol resilience and repository readiness. It does not establish target worst-case execution time, STM32 memory use, physical processor equivalence, flight readiness or certification.</p>
+<h2>Principal Commands</h2>
+<p><code>python tools/repository_audit.py</code></p>
+<p><code>cmake -S . -B build/host -G Ninja -DCMAKE_BUILD_TYPE=Release</code></p>
+<p><code>cmake --build build/host</code></p>
+<p><code>ctest --test-dir build/host --output-on-failure</code></p>
+<p><code>python host/python/run_posix_pil_qualification.py --root . --samples 5000</code></p>
+<p><code>AURORA_VX_startup; buildtool release</code></p>
+</body>
+</html>

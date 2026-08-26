@@ -1,0 +1,40 @@
+{
+  "method": "Independent Python translation of the operational reference equations",
+  "not_a_substitute_for": "Execution in MathWorks MATLAB",
+  "scenarios": {
+    "nominal": {
+      "safe_landing": true,
+      "completion_time_s": 131.0,
+      "maximum_operational_position_error_m": 1.095,
+      "final_soc": 0.8609
+    },
+    "gnss": {
+      "safe_landing": true,
+      "completion_time_s": 136.495,
+      "maximum_operational_position_error_m": 3.043,
+      "final_soc": 0.8577
+    },
+    "rotor": {
+      "safe_landing": true,
+      "diverted": true,
+      "isolated_rotor": 3,
+      "detection_latency_s": 0.72,
+      "final_soc": 0.8561
+    },
+    "combined": {
+      "safe_landing": true,
+      "diverted": true,
+      "isolated_rotor": 3,
+      "detection_latency_s": 0.83,
+      "maximum_operational_position_error_m": 3.043,
+      "final_soc": 0.8561
+    }
+  },
+  "engineering_changes_triggered": [
+    "Pre-flight motor inhibit added",
+    "Rotor detection settled-command gate relaxed",
+    "Propulsion fault made observable in effective RPM telemetry",
+    "Raw-IMU ESKF moved to shadow mode",
+    "Noisy AHRS attitude-reference channel added for operational control"
+  ]
+}

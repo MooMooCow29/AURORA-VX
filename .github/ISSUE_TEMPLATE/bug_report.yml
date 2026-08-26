@@ -1,0 +1,52 @@
+name: Bug report
+description: Report reproducible incorrect behaviour
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Provide complete technical information and remove sensitive data."
+  - type: input
+    id: version
+    attributes:
+      label: Project version or commit
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - MATLAB reference
+        - Simulink or Stateflow
+        - Embedded C or CMake
+        - Python host
+        - HIL protocol
+        - Physical target
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, MATLAB release, products, compiler and Python version.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour and complete error output
+    validations:
+      required: true

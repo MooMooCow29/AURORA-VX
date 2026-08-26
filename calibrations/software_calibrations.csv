@@ -1,0 +1,9 @@
+CalibrationID,Component,Name,Value,Unit,Minimum,Maximum,Access,Requirement
+CAL-GDN-001,Guidance,HorizontalSpeedLimit,18,m/s,4,25,ReadOnly,SYS-CTL-020
+CAL-GDN-002,Guidance,DegradedHorizontalSpeed,9.5,m/s,3,15,ReadOnly,SWR-MIS-410
+CAL-GDN-003,Guidance,MaximumTilt,27,deg,12,35,ReadOnly,SYS-CTL-020
+CAL-FDI-001,Health,RotorDetectionThreshold,0.84,,0.70,0.95,ReadOnly,SYS-SAF-030
+CAL-FDI-002,Health,RotorConfirmationTime,0.55,s,0.20,2.00,ReadOnly,SYS-SAF-030
+CAL-ENG-001,Energy,ReserveSOC,0.20,,0.10,0.35,ReadOnly,SYS-ENG-040
+CAL-SW-001,Software,AttitudePeriod,0.005,s,0.002,0.020,BuildTime,VNV-TIM-810
+CAL-SW-002,Software,ExecutionBudgetFraction,0.70,,0.40,0.90,BuildTime,VNV-TIM-810

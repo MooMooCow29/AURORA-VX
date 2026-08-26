@@ -1,0 +1,61 @@
+# MATLAB and Simulink generated files
+*.asv
+*.autosave
+*.m~
+*.slxc
+*.mex*
+*.prj
+slprj/
+/codegen/
+resources/project/
+models/generated/*.slx
+data/*.sldd
+
+# Runtime evidence
+results/*
+!results/README.md
+
+# C and CMake builds
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CTestTestfile.cmake
+Makefile
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.exe
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local hardware configuration and logs
+.env
+.env.*
+*.log
+serial_capture_*.bin
+results/physical_hardware/
+results/hardware_hil/
+results/serial_pil/
+
+# Archives and release packages
+*.zip
+*.7z
+*.tar
+*.tar.gz

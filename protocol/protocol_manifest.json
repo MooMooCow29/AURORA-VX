@@ -1,0 +1,29 @@
+{
+  "protocol": "AURORA-HIL",
+  "version": 1,
+  "byte_order": "little-endian",
+  "sync": [165, 90],
+  "maximum_payload_bytes": 192,
+  "crc": {
+    "name": "CRC-16/CCITT-FALSE",
+    "polynomial": "0x1021",
+    "initial": "0xFFFF",
+    "reflect_input": false,
+    "reflect_output": false,
+    "xor_output": "0x0000"
+  },
+  "control_period_us": 20000,
+  "sensor_float_count": 25,
+  "actuator_float_count": 18,
+  "messages": {
+    "HELLO": 1,
+    "HELLO_ACK": 2,
+    "SENSOR_VECTOR": 16,
+    "ACTUATOR_VECTOR": 17,
+    "HEARTBEAT": 18,
+    "STATUS": 19,
+    "FAULT_COMMAND": 32,
+    "RESET": 33,
+    "RESET_ACK": 34
+  }
+}

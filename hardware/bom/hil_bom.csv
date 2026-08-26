@@ -1,0 +1,9 @@
+Item,Quantity,Role,RequiredFor,Notes
+STM32 Nucleo-F446RE,1,Embedded avionics target,Physical PIL and HIL,Equivalent STM32-class board may be substituted after timing review
+Arduino Uno R3,1,Physical fault panel,Optional demonstration,User already owns an Uno-compatible board
+USB data cable,2,Independent controller and panel links,Physical HIL,Use data-capable cables
+Momentary pushbutton,4,Fault and operator inputs,Fault panel,INPUT_PULLUP wiring
+LED,3,Nominal caution and fault annunciation,Fault panel,Use suitable series resistors
+330 ohm resistor,3,LED current limiting,Fault panel,220 to 470 ohm acceptable
+Breadboard and jumpers,1,Panel wiring,Fault panel,Keep separate from controller transport
+USB-UART adapter,1,High-rate target transport,Optional,Useful if board VCP cannot sustain target baud

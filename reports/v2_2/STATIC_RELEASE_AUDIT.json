@@ -1,0 +1,28 @@
+{
+  "project": "AURORA-VX",
+  "version": "2.2.0-rc1",
+  "configuration": "CFG-VX-2P2-HIL",
+  "issues": [],
+  "passed": true,
+  "new_release_matlab_files": 104,
+  "requirements": {
+    "total": 35,
+    "implemented": 33,
+    "planned": 2,
+    "mapped": 33,
+    "missing_implemented_mappings": []
+  },
+  "posix_qualification": {
+    "samples": 5000,
+    "execution_p99_ns": 1172.1900000000041,
+    "round_trip_p99_us": 310.14560000000006,
+    "fault_tests_passed": 9,
+    "fault_tests_total": 9
+  },
+  "sanitizer_qualification": {
+    "samples": 500,
+    "passed": true
+  },
+  "workflow_yaml": "PASS",
+  "physical_hardware_evidence": "PENDING"
+}

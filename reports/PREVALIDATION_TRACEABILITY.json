@@ -1,0 +1,9 @@
+{
+  "version": "2.1.0-rc1",
+  "configuration": "CFG-VX-2P1-EMBED",
+  "implemented_requirements": 26,
+  "mapped_requirements": 26,
+  "missing_mappings": [],
+  "missing_source_artifacts": [],
+  "passed": true
+}

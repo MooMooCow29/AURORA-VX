@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use AURORA-VX in academic or technical work, cite this software release."
+title: "AURORA-VX: eVTOL Digital Twin and Embedded Assurance Platform"
+type: software
+version: "2.2.0-rc1"
+date-released: "2026-07-26"
+authors:
+  - name: "AURORA-VX contributors"
+license: MIT
+abstract: >-
+  A public, synthetic and non-flight MATLAB/Simulink engineering demonstrator
+  combining eVTOL dynamics, state estimation, fault-tolerant control, embedded C,
+  processor-in-the-loop and hardware-in-the-loop communications, requirements
+  traceability and automated assurance.
+keywords:
+  - MATLAB
+  - Simulink
+  - digital twin
+  - control systems
+  - embedded systems
+  - processor-in-the-loop
+  - hardware-in-the-loop

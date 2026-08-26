@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <rect width="1200" height="420" fill="white"/>
+  <g font-family="Times New Roman, serif" fill="black" stroke="black">
+    <text x="600" y="35" font-size="26" font-weight="bold" text-decoration="underline" text-anchor="middle" stroke="none">AURORA-VX Assurance Pipeline</text>
+    <defs><marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker></defs>
+    <g fill="white" stroke-width="2">
+      <rect x="30" y="95" width="150" height="80"/><rect x="220" y="95" width="150" height="80"/>
+      <rect x="410" y="95" width="150" height="80"/><rect x="600" y="95" width="150" height="80"/>
+      <rect x="790" y="95" width="150" height="80"/><rect x="980" y="95" width="190" height="80"/>
+      <rect x="220" y="255" width="150" height="80"/><rect x="410" y="255" width="150" height="80"/>
+      <rect x="600" y="255" width="150" height="80"/><rect x="790" y="255" width="150" height="80"/>
+    </g>
+    <g font-size="17" text-anchor="middle" stroke="none">
+      <text x="105" y="128" font-weight="bold">Source and</text><text x="105" y="151">Requirements</text>
+      <text x="295" y="128" font-weight="bold">Syntax and</text><text x="295" y="151">Unit Tests</text>
+      <text x="485" y="128" font-weight="bold">Mission and</text><text x="485" y="151">Monte Carlo</text>
+      <text x="675" y="128" font-weight="bold">MIL and</text><text x="675" y="151">Coverage</text>
+      <text x="865" y="128" font-weight="bold">Generated Code</text><text x="865" y="151">and SIL</text>
+      <text x="1075" y="128" font-weight="bold">Compiled POSIX PIL</text><text x="1075" y="151">and Protocol Faults</text>
+      <text x="295" y="288" font-weight="bold">Traceability</text><text x="295" y="311">Audit</text>
+      <text x="485" y="288" font-weight="bold">Release</text><text x="485" y="311">Report</text>
+      <text x="675" y="288" font-weight="bold">Physical</text><text x="675" y="311">STM32 PIL</text>
+      <text x="865" y="288" font-weight="bold">Closed-Loop</text><text x="865" y="311">Physical HIL</text>
+    </g>
+    <g fill="none" stroke-width="2" marker-end="url(#arrow2)">
+      <path d="M180 135 H220"/><path d="M370 135 H410"/><path d="M560 135 H600"/><path d="M750 135 H790"/><path d="M940 135 H980"/>
+      <path d="M1075 175 V215 H295 V255"/><path d="M370 295 H410"/><path d="M560 295 H600"/><path d="M750 295 H790"/>
+    </g>
+    <text x="600" y="385" font-size="17" text-anchor="middle" stroke="none" font-style="italic">Desktop and compiled-host evidence precede physical-target promotion.</text>
+  </g>
+</svg>

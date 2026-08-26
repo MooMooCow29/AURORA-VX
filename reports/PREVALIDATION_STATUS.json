@@ -1,0 +1,14 @@
+{
+  "project": "AURORA-VX",
+  "version": "2.1.0-rc1",
+  "configuration": "CFG-VX-2P1-EMBED",
+  "classification": "PUBLIC / SYNTHETIC / NON-FLIGHT / NOT CERTIFIED",
+  "static_audit_passed": true,
+  "native_algorithm_crosscheck_passed": true,
+  "native_algorithm_samples": 10000,
+  "requirements_mapped": 26,
+  "requirements_implemented": 26,
+  "workflow_yaml_parsed": true,
+  "matlab_available": false,
+  "release_state": "PREVALIDATION PASS / NATIVE MATLAB GATES PENDING"
+}

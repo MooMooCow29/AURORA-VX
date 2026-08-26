@@ -1,0 +1,102 @@
+name: AURORA-VX Assurance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aurora-vx-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable-assurance:
+    name: Portable C and protocol assurance
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements-dev.txt
+
+      - name: Audit public repository
+        run: python3 tools/repository_audit.py
+
+      - name: Build and test portable controller
+        run: |
+          cmake -S . -B build/host -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/host
+          ctest --test-dir build/host --output-on-failure
+          python3 -m unittest tests/python/test_hil_protocol.py
+
+      - name: Run compiled-controller qualification
+        run: python3 host/python/run_posix_pil_qualification.py --root . --samples 5000
+
+      - name: Run sanitizer qualification
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: halt_on_error=1
+        run: python3 host/python/run_posix_pil_qualification.py --root . --samples 500 --sanitizers
+
+      - name: Regenerate static release audit
+        run: python3 reports/v2_2/static_release_audit.py
+
+      - name: Upload portable assurance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portable-assurance-evidence
+          path: reports/v2_2/
+          if-no-files-found: warn
+
+  matlab-assurance:
+    name: MATLAB and Simulink assurance
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    needs: portable-assurance
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Install display and portable dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb cmake ninja-build
+          python3 -m pip install --upgrade pip
+          python3 -m pip install -r requirements-dev.txt
+
+      - name: Start virtual display
+        run: |
+          Xvfb :99 -screen 0 1920x1080x24 &
+          echo "DISPLAY=:99" >> "$GITHUB_ENV"
+
+      - name: Set up MATLAB R2025b
+        uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2025b
+          products: Simulink Stateflow Embedded_Coder Simulink_Coverage
+
+      - name: Run desktop release-candidate gate
+        uses: matlab-actions/run-build@v3
+        with:
+          tasks: release
+
+      - name: Upload MATLAB assurance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matlab-assurance-evidence
+          path: |
+            results/
+            reports/v2_2/
+          if-no-files-found: warn

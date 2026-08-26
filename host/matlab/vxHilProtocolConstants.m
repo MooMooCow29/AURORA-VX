@@ -1,0 +1,32 @@
+function constants = vxHilProtocolConstants()
+%VXHILPROTOCOLCONSTANTS AURORA-VX v2.2 binary protocol definitions.
+constants.Sync = uint8([hex2dec('A5') hex2dec('5A')]);
+constants.Version = uint8(1);
+constants.HeaderBytes = 16;
+constants.CrcBytes = 2;
+constants.MaximumPayloadBytes = 192;
+constants.Message.HELLO = uint8(hex2dec('01'));
+constants.Message.HELLO_ACK = uint8(hex2dec('02'));
+constants.Message.SENSOR_VECTOR = uint8(hex2dec('10'));
+constants.Message.ACTUATOR_VECTOR = uint8(hex2dec('11'));
+constants.Message.HEARTBEAT = uint8(hex2dec('12'));
+constants.Message.STATUS = uint8(hex2dec('13'));
+constants.Message.FAULT_COMMAND = uint8(hex2dec('20'));
+constants.Message.RESET = uint8(hex2dec('21'));
+constants.Message.RESET_ACK = uint8(hex2dec('22'));
+constants.Status.DUPLICATE_SEQUENCE = uint32(bitshift(1,0));
+constants.Status.SEQUENCE_GAP = uint32(bitshift(1,1));
+constants.Status.STALE_TICK = uint32(bitshift(1,2));
+constants.Status.SOLVER_FAILURE = uint32(bitshift(1,3));
+constants.Status.DEADLINE_MISS = uint32(bitshift(1,4));
+constants.Status.RESET_OCCURRED = uint32(bitshift(1,5));
+constants.Status.FAULT_ACTIVE = uint32(bitshift(1,6));
+constants.Fault.CLEAR = uint16(0);
+constants.Fault.DELAY_US = uint16(1);
+constants.Fault.DROP_NEXT_RESPONSE = uint16(2);
+constants.Fault.FORCE_RESET = uint16(3);
+constants.Fault.FORCE_STATUS = uint16(4);
+constants.InputCount = 25;
+constants.OutputCount = 18;
+constants.ControlPeriod_us = 20000;
+end

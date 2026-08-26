@@ -1,0 +1,8 @@
+Signal,ArduinoPin,Connection
+GNSS loss button,D2,Button to GND using INPUT_PULLUP
+Rotor degradation button,D3,Button to GND using INPUT_PULLUP
+Target reset button,D4,Button to GND using INPUT_PULLUP
+Safe-land button,D5,Button to GND using INPUT_PULLUP
+Nominal LED,D8,LED and series resistor to GND
+Caution LED,D9,LED and series resistor to GND
+Fault LED,D10,LED and series resistor to GND

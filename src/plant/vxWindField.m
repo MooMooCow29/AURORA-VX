@@ -1,0 +1,6 @@
+function wind = vxWindField(configuration,time)
+%VXWINDFIELD Repeatable smooth wind field for regression testing.
+wind = configuration.environment.baseWind + ...
+    configuration.environment.gustAmplitude.*sin( ...
+    2*pi*configuration.environment.gustFrequency*time+[0.2;1.1;2.3]);
+end

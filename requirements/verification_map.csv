@@ -1,0 +1,34 @@
+RequirementID,TestArtifact,EvidenceArtifact,VerificationType
+STK-ASSURE-001,run_release_validation.m,results/release_report/AURORA_VX_release_report.html,Release pipeline
+SYS-NAV-010,validation/eskf/vxRunESKFMonteCarlo.m,results/eskf/eskf_summary.json,Monte Carlo
+SYS-CTL-020,tests/system/test_vxNominalMission.m,results/tests/junit-results.xml,System test
+SYS-SAF-030,validation/fault_campaign/vxRunFaultCampaign.m,results/fault_campaign/fault_campaign.csv,Fault campaign
+SYS-ENG-040,validation/fault_campaign/vxRunFaultCampaign.m,results/fault_campaign/fault_campaign.csv,Fault campaign
+SYS-NUM-050,tests/unit/test_vxQuaternion.m,results/tests/junit-results.xml,Unit test
+SWR-EST-110,validation/eskf/vxRunESKFMonteCarlo.m,results/eskf/eskf_qualification.mat,Monte Carlo
+SWR-EST-112,tests/unit/test_vxShadowIsolation.m,results/tests/junit-results.xml,Architecture test
+SWR-IFC-120,tests/unit/test_vxInterfaces.m,results/tests/junit-results.xml,Interface test
+SWR-CTL-310,tests/unit/test_vxShadowIsolation.m,results/tests/junit-results.xml,Architecture test
+SWR-CTL-320,tests/unit/test_vxAllocator.m,results/tests/junit-results.xml,Unit test
+SWR-MIS-410,tests/system/test_vxCombinedMission.m,results/tests/junit-results.xml,System test
+VNV-SYN-500,validation/syntax/vxSyntaxGate.m,results/syntax/code_issues.json,Syntax gate
+VNV-TST-510,validation/tests/vxTestGate.m,results/tests/junit-results.xml,Test gate
+VNV-UI-520,validation/ui/vxRenderUISnapshot.m,results/ui/AURORA_VX_console.png,UI render
+VNV-SIM-530,validation/simulink/vxValidateSimulinkBuilders.m,results/simulink/model_compile_results.csv,Simulink build
+VNV-ESK-540,validation/eskf/vxRunESKFMonteCarlo.m,results/eskf/eskf_summary.json,Monte Carlo
+VNV-MIL-550,validation/mil/vxRunMILComparison.m,results/mil/mil_comparison.mat,MIL comparison
+VNV-TRC-560,validation/requirements/vxTraceabilityAudit.m,results/traceability/traceability_audit.mat,Traceability audit
+VNV-FLT-570,validation/fault_campaign/vxRunFaultCampaign.m,results/fault_campaign/fault_campaign.mat,Fault campaign
+SWR-MIS-420,validation/stateflow/vxValidateStateflowSupervisor.m,results/stateflow/stateflow_validation.mat,Stateflow scenario
+VNV-NAT-580,validation/native/vxRunNativeMILComparison.m,results/native_mil/native_mil_comparison.mat,Independent native MIL
+VNV-COV-590,validation/coverage/vxRunCoverageGate.m,results/coverage/coverage_gate.mat,Model and Stateflow coverage
+VNV-COD-600,validation/codegen/vxCodeGenerationGate.m,results/codegen/code_generation_gate.mat,Embedded code build
+VNV-SIL-610,validation/sil/vxRunSILComparison.m,results/sil/sil_comparison.mat,Normal versus SIL
+VNV-TIM-620,validation/timing/vxExecutionBudgetGate.m,results/timing/execution_budget_gate.mat,Host timing proxy
+SWR-COM-700,validation/protocol/vxHilProtocolGate.m,results/hil_protocol/hil_protocol_gate.mat,Protocol gate
+SWR-COM-710,host/python/run_posix_pil_qualification.py,reports/v2_2/posix_pil_qualification/qualification.json,Sequence containment
+SWR-COM-720,tests/c/test_protocol.c,reports/v2_2/posix_pil_qualification/qualification.json,Parser fuzz and resynchronisation
+SWR-RST-730,host/python/run_posix_pil_qualification.py,reports/v2_2/posix_pil_qualification/qualification.json,Reset recovery
+VNV-PIL-740,validation/pil/vxPosixPILGate.m,results/posix_pil/posix_pil_gate.mat,Compiled controller comparison
+VNV-HIL-750,host/python/run_posix_pil_qualification.py,reports/v2_2/posix_pil_qualification/qualification.json,Protocol fault campaign
+VNV-TIM-760,host/python/run_posix_pil_qualification.py,reports/v2_2/posix_pil_qualification/qualification.json,Deadline instrumentation
