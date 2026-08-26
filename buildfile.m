@@ -7,6 +7,11 @@ function plan = buildfile
 % Physical promotion gate with a connected target:
 %   AURORA_HIL_PORT=<port> buildtool hardwareRelease
 
+% Bootstrap the repository before any build task executes.
+projectRoot = fileparts(mfilename('fullpath'));
+addpath(projectRoot,'-begin');
+AURORA_VX_startup();
+
 plan=buildplan(localfunctions);
 plan.DefaultTasks="release";
 plan("nativeModels").Dependencies="simulink";
